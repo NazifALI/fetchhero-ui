@@ -1,0 +1,39 @@
+# FetchHero
+
+> FetchHero is a local-first AI document assistant for macOS. The native app is the primary client for short AI chat about information locked in your documents and for fetching relevant local documents. Documents and images never leave the user's device by default. Available at https://fetchhero.ai
+
+## What FetchHero Does
+
+FetchHero helps people find answers and source documents inside personal paperwork without building a cloud document vault. The macOS app discovers files locally, runs OCR with Apple Vision on device, chunks content, creates embeddings, and searches a local vector store.
+
+Users can ask short questions such as "What is my monthly rent?" or "Find my car insurance policy" and FetchHero retrieves relevant local information and documents. Privacy-focused users can use local LLMs through tools such as Ollama or LM Studio. Optional FetchHero cloud inference is signed-in and metered.
+
+## Current Web Routes
+
+- [Landing Page](https://fetchhero.ai/): Local-first product overview, privacy story, inference options, and FAQ
+- [Mac Early Access](https://fetchhero.ai/early-access): Join the waitlist when no verified Mac release is available. Once published, website download buttons link to the signed, notarized DMG for Apple silicon and macOS 14 or later; open it and drag FetchHero into Applications.
+- [Blog](https://fetchhero.ai/blog/chatgpt-for-your-documents): Local-first document AI positioning
+- Account portal routes (`/login`, `/register`, `/dashboard`, `/auth/*`) are noindex and used for authentication, profile, usage, quota, and billing groundwork
+
+## Product Architecture
+
+1. **Local discovery** — The Mac app finds documents and images on the user's device.
+2. **On-device OCR** — Apple Vision extracts text locally from scans and images.
+3. **Local indexing** — Chunking, embeddings, and vector search run in the native app.
+4. **Document chat and fetch** — Users ask short questions and retrieve relevant local documents.
+5. **Inference choice** — Users can run local LLMs or opt into signed-in, metered cloud inference.
+6. **Account portal** — The web app shows profile, inference requests, prompt/completion/total tokens, quota headroom, and billing placeholders.
+
+## Privacy & Security
+
+- Documents and images are not uploaded through the web app
+- Server-side document OCR, chunking, embeddings, and RAG chat have been removed from the web product
+- The backend is used for auth and metered Azure inference relay, not document storage
+- Account sign-in is required for cloud inference so usage can be metered and billed
+
+## Contact
+
+- Website: https://fetchhero.ai
+- X (Twitter): https://x.com/fetchhero
+- Instagram: https://instagram.com/fetchhero
+- LinkedIn: https://linkedin.com/company/fetchhero

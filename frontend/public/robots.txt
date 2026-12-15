@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /auth/
+Disallow: /api/
+
+Sitemap: https://fetchhero.ai/sitemap.xml
